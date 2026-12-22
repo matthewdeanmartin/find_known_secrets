@@ -76,8 +76,7 @@ dev = [
     "black>=24.0",
     "isort>=5.13",
     "ruff>=0.4",
-    "keepachangelog-manager-fork[fast]>=6.8.0; python_version < '3.15'",  # [fast] adds orjson+re2; google-re2 has no cp315 wheel on Windows
-    "keepachangelog-manager-fork[stdlib]>=6.8.0; python_version >= '3.15'",  # [stdlib] is pure-Python: same features, no native wheels needed
+    "keepachangelog-manager-fork>=6.11.1",
 ]
 
 [tool.uv]
