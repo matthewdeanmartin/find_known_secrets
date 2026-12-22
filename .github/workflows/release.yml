@@ -22,10 +22,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Python 3.11
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with: {python-version: '3.11'}
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
       - name: Sync dependencies
@@ -73,10 +73,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Python 3.11
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with: {python-version: '3.11'}
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
       - name: Sync dependencies
@@ -124,6 +124,6 @@ jobs:
           name: packages
           path: dist/
       - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@v1.14.2
+        uses: pypa/gh-action-pypi-publish@v1.14.3
         with:
           verbose: 'true'

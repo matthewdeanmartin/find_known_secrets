@@ -99,16 +99,8 @@ check315: test315
 
 .PHONY: publish
 publish: check
-	rm -rf dist && poetry build
+	rm -rf dist && uv build
 
-# Use github to publish
-#.PHONY: publish
-#publish_test:
-#	rm -rf dist && poetry version minor && poetry build && twine upload -r testpypi dist/*
-#
-#.PHONY: publish
-#publish: test
-#	echo "rm -rf dist && poetry version minor && poetry build && twine upload dist/*"
 
 # ── Dogfooding targets (independent, not wired into check) ───────────────────
 
