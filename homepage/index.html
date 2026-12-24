@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>find_known_secrets | Scan source code for known credentials</title>
+    <meta
+      name="description"
+      content="Search source files for credential values from AWS profiles and local INI files. Learn how to run the Python scanner before committing code."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/find_known_secrets/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="find_known_secrets | Scan source code for known credentials" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/find_known_secrets/" />
+    <meta
+      property="og:description"
+      content="Search source files for credential values from AWS profiles and local INI files. Learn how to run the Python scanner before committing code."
+    />
+    <meta
+      property="og:image"
+      content="https://matthewdeanmartin.github.io/find_known_secrets/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="find_known_secrets | Scan source code for known credentials"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "find_known_secrets",
+        "url": "https://matthewdeanmartin.github.io/find_known_secrets/",
+        "description": "Search source files for credential values from AWS profiles and local INI files. Learn how to run the Python scanner before committing code.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/find_known_secrets",
+        "sameAs": "https://pypi.org/project/find-known-secrets/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("find_known_secrets:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M17 4a13 13 0 1 0 .01 0 M27 27l10 10 M10 17h14 M17 10v14" /></svg
+        >find_known_secrets</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://github.com/matthewdeanmartin/find_known_secrets#three-ways-to-detect-secrets"
+          >Guide</a
+        ><a href="https://github.com/matthewdeanmartin/find_known_secrets">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Signal</option>
+            <option value="alt">Cobalt</option>
+          </select></label
+        >
+        <label
+          >Mode
+          <select id="mode">
+            <option value="auto">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="split">
+        <div>
+          <small>Python 3.11+ / Local source scanner</small>
+          <h1>Catch a copied <em>credential.</em></h1>
+          <p>
+            A password can look like an ordinary word. Find known secrets checks your code for values you
+            already have in a credentials file, even when the variable name gives nothing away.
+          </p>
+          <pre><code>pip install find-known-secrets</code></pre>
+        </div>
+        <figure>
+          <figcaption>Example scan · synthetic data</figcaption>
+          <p>01 &nbsp; demo.ini</p>
+          <code>key = <mark>paper-moon</mark></code>
+          <p>02 &nbsp; src/client.py</p>
+          <code>connect("<mark>paper-moon</mark>")</code> <b>↳ Same value in both files</b>
+        </figure>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Before you commit</h2>
+          <p>
+            Run the first command from your project folder to check against values in
+            <code>&#126;/.aws/credentials</code>. The second adds an INI file and narrows the search to
+            your source tree.
+          </p>
+        </div>
+        <pre><code>find_known_secrets here
+
+find_known_secrets --source=src --secrets=../demo.ini</code></pre>
+      </section>
+      <details open>
+        <summary>What happens on a match?</summary>
+        <p>
+          The command exits with a failure status and prints the matching value and source line. Keep
+          that output private. Avoid shared logs.
+        </p>
+      </details>
+      <details>
+        <summary>What can a clean scan miss?</summary>
+        <p>
+          Unlisted secrets, short values, hidden files and files without extensions can slip through.
+          Pair a known-value scan with pattern and entropy checks.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/find-known-secrets/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/find_known_secrets/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/find_known_secrets">GitHub</a
+      ><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const key of ["theme", "mode"]) {
+        const input = document.getElementById(key);
+        if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("find_known_secrets:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
