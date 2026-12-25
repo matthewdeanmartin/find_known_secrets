@@ -1,4 +1,7 @@
 # find_known_secrets
+
+[Product page](https://matthewdeanmartin.github.io/find_known_secrets/)
+
 Scan for known secrets in your source code before you check in
 
 badges
