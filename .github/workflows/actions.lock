@@ -25,8 +25,9 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'astral-sh/setup-uv@v10.4.2'
         - 'pypa/gh-action-pypi-publish@v1.14.3'
-    '.github/workflows/verify-lockfile.yml':
+    '.github/workflows/workflow-lint.yml':
         - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
