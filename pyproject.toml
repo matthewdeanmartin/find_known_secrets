@@ -1,6 +1,6 @@
 [project]
 name = "find-known-secrets"
-version = "1.3.0"
+version = "1.3.1"
 description = "Lossy python to markdown serializer"
 readme = "README.md"
 license = "MIT"

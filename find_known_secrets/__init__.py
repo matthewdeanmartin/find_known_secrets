@@ -2,4 +2,4 @@
 Version and convenience imports
 """
 
-__version__ = "1.0.28"
+__version__ = "1.3.1"
